@@ -16,7 +16,7 @@ A project management app built with React that lets you create, organize, and tr
 | Tool | Version | Purpose |
 |------|---------|---------|
 | [React](https://react.dev/) | 19 | UI library |
-| [TypeScript](https://www.typescriptlang.org/) | 6 | Type checking (UI components are `.tsx`) |
+| [TypeScript](https://www.typescriptlang.org/) | 6 | Type checking (all source files are `.ts` / `.tsx`) |
 | [Vite](https://vitejs.dev/) | 4 | Build tool and dev server |
 | [Tailwind CSS](https://tailwindcss.com/) | 3 | Utility-first styling |
 | [PostCSS](https://postcss.org/) | 8 | CSS processing |
@@ -40,9 +40,10 @@ src/
 │   └── tasks/           # Task list management
 ├── hooks/
 │   ├── useLocalStorage.ts  # Typed state that is saved to localStorage
-│   └── useProjectState.js  # Custom hook for app state
-├── App.jsx
-└── main.jsx
+│   └── useProjectState.ts  # Custom hook for app state
+├── App.tsx
+├── main.tsx
+└── types.ts             # Shared types (Project, Task, ...)
 ```
 
 Imports use the `@/` alias, which points to `src/` (configured in `vite.config.js` and `tsconfig.json`):
