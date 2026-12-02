@@ -7,6 +7,7 @@ A project management app built with React that lets you create, organize, and tr
 - Create projects with a title, description, and due date
 - View and switch between projects from a sidebar
 - Add and delete tasks within each project
+- Projects and tasks are saved in the browser, so they survive a page reload
 - Clean, responsive UI with Tailwind CSS and custom design
 - Icons via Lucide React
 
@@ -38,6 +39,7 @@ src/
 │   ├── projects/        # Project creation, display, and sidebar
 │   └── tasks/           # Task list management
 ├── hooks/
+│   ├── useLocalStorage.ts  # Typed state that is saved to localStorage
 │   └── useProjectState.js  # Custom hook for app state
 ├── App.jsx
 └── main.jsx
@@ -48,6 +50,14 @@ Imports use the `@/` alias, which points to `src/` (configured in `vite.config.j
 ```js
 import Button from '@/components/ui/Button/Button';
 ```
+
+## Data Storage
+
+There is no backend. Projects and their tasks are saved in the browser's `localStorage` under the key `projects`, through the `useLocalStorage` hook. This means:
+
+- Data stays on the browser and device where you created it; it is not synced anywhere.
+- The selected project is not saved, so after a reload no project is open.
+- To start fresh, clear the site's data in your browser's DevTools (Application → Local Storage).
 
 ## Installation
 

@@ -12,8 +12,3 @@ export type Project = {
 };
 
 export type NewProjectData = Omit<Project, 'id' | 'tasks'>;
-
-export type ProjectState = {
-	projects: Project[];
-	selectedProjectId: string | null | undefined;
-};

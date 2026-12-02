@@ -1,87 +1,67 @@
 import { useState } from 'react';
 
-import type { Project, ProjectState, NewProjectData } from '@/types';
+import { useLocalStorage } from '@/hooks/useLocalStorage';
+import type { Project, NewProjectData } from '@/types';
 
 export function useProjectState() {
-	const [projectState, setProjectState] = useState<ProjectState>({
-		selectedProjectId: undefined,
-		projects: [],
-	});
+	const [projects, setProjects] = useLocalStorage<Project[]>('projects', []);
+	const [selectedProjectId, setSelectedProjectId] = useState<string | null | undefined>(undefined);
 
 	function handleStartedAddProject() {
-		setProjectState((prevState) => ({
-			...prevState,
-			selectedProjectId: null,
-		}));
+		setSelectedProjectId(null);
 	}
 
 	function handleAddProject(projectData: NewProjectData) {
-		setProjectState((prevState) => {
-			const newProject: Project = {
-				...projectData,
-				id: Math.random().toString(),
-				tasks: [],
-			};
+		const newProject: Project = {
+			...projectData,
+			id: Math.random().toString(),
+			tasks: [],
+		};
 
-			return {
-				...prevState,
-				selectedProjectId: newProject.id,
-				projects: [...prevState.projects, newProject],
-			};
-		});
+		setProjects((prev) => [...prev, newProject]);
+		setSelectedProjectId(newProject.id);
 	}
 
 	function handleCancelAddProject() {
-		setProjectState((prevState) => ({
-			...prevState,
-			selectedProjectId: undefined,
-		}));
+		setSelectedProjectId(undefined);
 	}
 
 	function handleViewProject(projectId: string) {
-		setProjectState((prevState) => ({
-			...prevState,
-			selectedProjectId: projectId,
-		}));
+		setSelectedProjectId(projectId);
 	}
 
 	function handleDeleteProject() {
-		setProjectState((prevState) => {
-			const remaining = prevState.projects.filter((project) => project.id !== prevState.selectedProjectId);
-			return {
-				...prevState,
-				selectedProjectId: remaining.length > 0 ? remaining[0].id : undefined,
-				projects: remaining,
-			};
-		});
+		const remaining = projects.filter((project) => project.id !== selectedProjectId);
+
+		setProjects(remaining);
+		setSelectedProjectId(remaining.length > 0 ? remaining[0].id : undefined);
 	}
 
 	function handleAddTask(text: string) {
-		setProjectState((prevState) => ({
-			...prevState,
-			projects: prevState.projects.map((project) =>
-				project.id === prevState.selectedProjectId
+		setProjects((prev) =>
+			prev.map((project) =>
+				project.id === selectedProjectId
 					? { ...project, tasks: [...project.tasks, { id: Math.random().toString(), text }] }
 					: project,
 			),
-		}));
+		);
 	}
 
 	function handleDeleteTask(taskId: string) {
-		setProjectState((prevState) => ({
-			...prevState,
-			projects: prevState.projects.map((project) =>
-				project.id === prevState.selectedProjectId
+		setProjects((prev) =>
+			prev.map((project) =>
+				project.id === selectedProjectId
 					? { ...project, tasks: project.tasks.filter((task) => task.id !== taskId) }
 					: project,
 			),
-		}));
+		);
 	}
 
-	const selectedProject = projectState.projects.find((project) => project.id === projectState.selectedProjectId);
+	const selectedProject = projects.find((project) => project.id === selectedProjectId);
 
 	return {
-		projectState,
+		projects,
+		selectedProjectId,
 		selectedProject,
 		handleStartedAddProject,
 		handleAddProject,

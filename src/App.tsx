@@ -9,7 +9,8 @@ import Project from '@/features/projects/Project';
 
 function App() {
 	const {
-		projectState,
+		projects,
+		selectedProjectId,
 		selectedProject,
 		handleStartedAddProject,
 		handleAddProject,
@@ -22,9 +23,9 @@ function App() {
 
 	let content: ReactNode;
 
-	if (projectState.selectedProjectId === null) {
+	if (selectedProjectId === null) {
 		content = <NewProject onCancel={handleCancelAddProject} onAdd={handleAddProject} />;
-	} else if (projectState.selectedProjectId === undefined) {
+	} else if (selectedProjectId === undefined) {
 		content = <NoProjectSelected onAddStartedProject={handleStartedAddProject} />;
 	} else {
 		content = (
@@ -41,9 +42,9 @@ function App() {
 		<main className='w-full bg-card flex flex-col min-h-screen md:max-w-5xl md:mx-8 md:my-8 md:flex-row md:min-h-fit md:rounded-[8px] md:shadow-lg xl:mx-auto'>
 			<Sidebar
 				onAddStartedProject={handleStartedAddProject}
-				projects={projectState.projects}
+				projects={projects}
 				onViewProject={handleViewProject}
-				selectedProjectId={projectState.selectedProjectId}
+				selectedProjectId={selectedProjectId}
 			/>
 			{content}
 		</main>
