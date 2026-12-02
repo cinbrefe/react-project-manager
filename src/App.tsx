@@ -26,7 +26,7 @@ function App() {
 	if (selectedProjectId === null) {
 		content = <NewProject onCancel={handleCancelAddProject} onAdd={handleAddProject} />;
 	} else if (selectedProjectId === undefined) {
-		content = <NoProjectSelected onAddStartedProject={handleStartedAddProject} />;
+		content = <NoProjectSelected onAddStartedProject={handleStartedAddProject} hasProjects={projects.length > 0} />;
 	} else {
 		content = (
 			<Project
