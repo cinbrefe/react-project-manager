@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Follow the `frontend-house-style` skill for code style, accessibility and how to work with me. Where this file disagrees with it, this file wins.
+
 ## Commands
 
 ```bash
