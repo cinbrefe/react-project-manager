@@ -26,7 +26,7 @@ Two pieces of state, kept separate on purpose:
 
 - `projects: Project[]` — persisted via `useLocalStorage` under the localStorage key `projects`.
 - `selectedProjectId: string | null | undefined` — plain `useState`, not persisted. It doubles as the view switch in `App.tsx`:
-  - `null` → `NewProject` form
+  - `null` → `ProjectForm` in create mode
   - `undefined` → `NoProjectSelected` empty state
   - a string → `Project` view
 

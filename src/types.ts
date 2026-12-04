@@ -11,4 +11,4 @@ export type Project = {
 	tasks: Task[];
 };
 
-export type NewProjectData = Omit<Project, 'id' | 'tasks'>;
+export type ProjectFormData = Omit<Project, 'id' | 'tasks'>;

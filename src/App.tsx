@@ -4,7 +4,7 @@ import { useProjectState } from '@/hooks/useProjectState';
 
 import Sidebar from '@/features/projects/Sidebar';
 import NoProjectSelected from '@/features/projects/NoProjectSelected';
-import NewProject from '@/features/projects/NewProject';
+import ProjectForm from '@/features/projects/ProjectForm';
 import Project from '@/features/projects/Project';
 
 function App() {
@@ -24,7 +24,7 @@ function App() {
 	let content: ReactNode;
 
 	if (selectedProjectId === null) {
-		content = <NewProject onCancel={handleCancelAddProject} onAdd={handleAddProject} />;
+		content = <ProjectForm mode='create' onCancel={handleCancelAddProject} onSave={handleAddProject} />;
 	} else if (selectedProjectId === undefined) {
 		content = <NoProjectSelected onAddStartedProject={handleStartedAddProject} hasProjects={projects.length > 0} />;
 	} else {

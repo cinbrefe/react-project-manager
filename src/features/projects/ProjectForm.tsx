@@ -4,20 +4,26 @@ import Input from '@/components/ui/Input/Input';
 import Button from '@/components/ui/Button/Button';
 import Modal from '@/components/ui/Modal/Modal';
 import ContentPanel from '@/components/ui/ContentPanel/ContentPanel';
-import type { NewProjectData } from '@/types';
+import type { ProjectFormData } from '@/types';
 
-type NewProjectProps = {
-	onAdd: (newProjectData: NewProjectData) => void;
+type ProjectFormProps = {
+	onSave: (data: ProjectFormData) => void;
 	onCancel: () => void;
+	mode: 'create' | 'edit';
+	initialData?: ProjectFormData;
 };
 
-export default function NewProject({ onAdd, onCancel }: NewProjectProps) {
+export default function ProjectForm({ onSave, onCancel, mode, initialData }: ProjectFormProps) {
 	const title = useRef<HTMLInputElement>(null);
 	const description = useRef<HTMLTextAreaElement>(null);
 	const dueDate = useRef<HTMLInputElement>(null);
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const [errors, setErrors] = useState<string[]>([]);
+
+	const heading = mode === 'edit' ? 'Edit project' : 'New project';
+	const subtitle = mode === 'edit' ? 'Update your project details.' : 'Add it to your project list.';
+	const buttonLabel = mode === 'edit' ? 'Save changes' : 'Save';
 
 	function handleClick() {
 		const titleInput = title.current;
@@ -41,7 +47,7 @@ export default function NewProject({ onAdd, onCancel }: NewProjectProps) {
 			return;
 		}
 
-		onAdd({
+		onSave({
 			title: enteredTitle,
 			description: enteredDescription,
 			dueDate: enteredDueDate,
@@ -61,24 +67,37 @@ export default function NewProject({ onAdd, onCancel }: NewProjectProps) {
 				</ul>
 			</Modal>
 			<ContentPanel>
-				<h1 className='text-page-title mb-2'>New project</h1>
-				<p className='mb-8'>Add it to your project list.</p>
+				<h1 className='text-page-title mb-2'>{heading}</h1>
+				<p className='mb-8'>{subtitle}</p>
 				<div>
-					<Input label='Title' id='title' ref={title} placeholder='e.g. Website Redesign' />
+					<Input
+						label='Title'
+						id='title'
+						ref={title}
+						placeholder='e.g. Website Redesign'
+						defaultValue={initialData?.title}
+					/>
 					<Input
 						label='Description'
 						id='description'
 						textarea
 						ref={description}
 						placeholder='What is this project about?'
+						defaultValue={initialData?.description}
 					/>
-					<Input label='Due Date' id='due-date' type='date' ref={dueDate} />
+					<Input
+						label='Due Date'
+						id='due-date'
+						type='date'
+						ref={dueDate}
+						defaultValue={initialData?.dueDate}
+					/>
 				</div>
 				<div className='flex items-center justify-between gap-4 mt-6'>
 					<Button variant='ghost' onClick={onCancel}>
 						Cancel
 					</Button>
-					<Button onClick={handleClick}>Save</Button>
+					<Button onClick={handleClick}>{buttonLabel}</Button>
 				</div>
 			</ContentPanel>
 		</>

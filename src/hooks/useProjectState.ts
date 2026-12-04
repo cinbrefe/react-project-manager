@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { useLocalStorage } from '@/hooks/useLocalStorage';
-import type { Project, NewProjectData } from '@/types';
+import type { Project, ProjectFormData } from '@/types';
 
 export function useProjectState() {
 	const [projects, setProjects] = useLocalStorage<Project[]>('projects', []);
@@ -11,7 +11,7 @@ export function useProjectState() {
 		setSelectedProjectId(null);
 	}
 
-	function handleAddProject(projectData: NewProjectData) {
+	function handleAddProject(projectData: ProjectFormData) {
 		const newProject: Project = {
 			...projectData,
 			id: Math.random().toString(),
