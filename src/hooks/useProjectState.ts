@@ -11,15 +11,21 @@ export function useProjectState() {
 		setSelectedProjectId(null);
 	}
 
-	function handleAddProject(projectData: ProjectFormData) {
+	function handleAddProject(data: ProjectFormData) {
 		const newProject: Project = {
-			...projectData,
+			...data,
 			id: Math.random().toString(),
 			tasks: [],
 		};
 
 		setProjects((prev) => [...prev, newProject]);
 		setSelectedProjectId(newProject.id);
+	}
+
+	function handleEditProject(data: ProjectFormData) {
+		setProjects((prev) =>
+			prev.map((project) => (project.id === selectedProjectId ? { ...project, ...data } : project)),
+		);
 	}
 
 	function handleCancelAddProject() {
@@ -65,6 +71,7 @@ export function useProjectState() {
 		selectedProject,
 		handleStartedAddProject,
 		handleAddProject,
+		handleEditProject,
 		handleCancelAddProject,
 		handleViewProject,
 		handleDeleteProject,

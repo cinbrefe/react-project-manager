@@ -6,6 +6,7 @@ A project management app built with React that lets you create, organize, and tr
 
 - Create projects with a title, description, and due date
 - View and switch between projects from a sidebar
+- Edit a project's title, description and due date
 - Confirm before deleting a project
 - Add and delete tasks within each project
 - Projects and tasks are saved in the browser, so they survive a page reload

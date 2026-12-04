@@ -14,6 +14,7 @@ function App() {
 		selectedProject,
 		handleStartedAddProject,
 		handleAddProject,
+		handleEditProject,
 		handleCancelAddProject,
 		handleViewProject,
 		handleDeleteProject,
@@ -30,10 +31,12 @@ function App() {
 	} else {
 		content = (
 			<Project
+				key={selectedProjectId}
 				project={selectedProject}
 				onDelete={handleDeleteProject}
 				onAddTask={handleAddTask}
 				onDeleteTask={handleDeleteTask}
+				onEdit={handleEditProject}
 			/>
 		);
 	}
